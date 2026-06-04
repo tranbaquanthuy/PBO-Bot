@@ -1,0 +1,16 @@
+{
+  "name": "your_username",
+  "password": "",
+  "socks": {
+    "version": 0,
+    "host": null,
+    "port": 0,
+    "username": null,
+    "password": null
+  },
+  "httpProxy": {
+    "host": null,
+    "port": -1
+  },
+  "id": "0"
+}

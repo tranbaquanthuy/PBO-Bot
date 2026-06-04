@@ -1,0 +1,82 @@
+<UserControl x:Class="PPORise.BattleConfigureView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="420" d:DesignWidth="520">
+    <Grid Background="#FF1F2225" Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" BorderBrush="#343A44" BorderThickness="1" CornerRadius="6" Padding="12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Vertical" Margin="0,0,12,0">
+                    <TextBlock Text="Battle Configure"
+                               Foreground="#99aab5"
+                               FontSize="22"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,6"/>
+                    <TextBlock Text="When enabled, auto Handle battle uses this move-priority list first (top to bottom), then falls back to first usable move."
+                               Foreground="#7b8794"
+                               FontSize="13"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <Grid Grid.Column="1" VerticalAlignment="Center">
+                    <Button x:Name="BtnPriorityEnabled"
+                            Content="Priority: OFF"
+                            MinHeight="72"
+                            FontSize="18"
+                            Padding="22,14"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Click="BtnPriorityEnabled_OnClick"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="0,12,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" BorderBrush="#343A44" BorderThickness="1" CornerRadius="6" Padding="10">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Priority moves (top = highest)" Foreground="#99aab5" FontSize="14" Margin="0,0,0,8"/>
+                    <ListBox x:Name="LstMoves"
+                             Background="#FF1F2225"
+                             Foreground="#99aab5"
+                             BorderThickness="0"
+                             FontSize="14"/>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="1" Margin="12,0,0,0" BorderBrush="#343A44" BorderThickness="1" CornerRadius="6" Padding="10">
+                <StackPanel Width="Auto">
+                    <TextBlock Text="Add move" Foreground="#99aab5" FontSize="14" Margin="0,0,0,8"/>
+                    <TextBox x:Name="TxtAddMove" Height="34" FontSize="14" VerticalContentAlignment="Center"
+                             ToolTip="Type a move name, e.g. Pay Day"/>
+                    <Button x:Name="BtnAddMove" Content="Add" Height="40" FontSize="14" Margin="0,10,0,0" Click="BtnAddMove_OnClick"/>
+                    <Button x:Name="BtnRemoveSelected" Content="Remove selected" Height="40" FontSize="14" Margin="0,10,0,0" Click="BtnRemoveSelected_OnClick"/>
+                    <Button x:Name="BtnMoveUp" Content="Move up" Height="36" FontSize="13" Margin="0,10,0,0" Click="BtnMoveUp_OnClick"/>
+                    <Button x:Name="BtnMoveDown" Content="Move down" Height="36" FontSize="13" Margin="0,8,0,0" Click="BtnMoveDown_OnClick"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="BtnReload" Content="Reload" Width="120" Height="40" FontSize="14" Margin="0,0,10,0" Click="BtnReload_OnClick"/>
+            <Button x:Name="BtnSave" Content="Save" Width="120" Height="40" FontSize="14" Click="BtnSave_OnClick"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

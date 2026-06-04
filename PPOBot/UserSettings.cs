@@ -1,0 +1,105 @@
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Serialization;
+using System.IO;
+
+namespace PPOBot
+{
+    public class UserSettings
+    {
+        private readonly SettingsCache _settings;
+
+        public bool AutoReconnect
+        {
+            get => _settings.AutoReconnect;
+            set
+            {
+                if (_settings.AutoReconnect == value) return;
+                _settings.AutoReconnect = value;
+                _settings.Save();
+            }
+        }
+
+        public bool AutoEvolve
+        {
+            get => _settings.AutoEvolve;
+            set
+            {
+                if (_settings.AutoEvolve == value) return;
+                _settings.AutoEvolve = value;
+                _settings.Save();
+            }
+        }
+
+        public string LastScript
+        {
+            get => _settings.LastScript;
+            set
+            {
+                if (_settings.LastScript == value) return;
+                _settings.LastScript = value;
+                _settings.Save();
+            }
+        }
+
+        public bool EnableDebugTabs
+        {
+            get => _settings.EnableDebugTabs;
+            set
+            {
+                if (_settings.EnableDebugTabs == value) return;
+                _settings.EnableDebugTabs = value;
+                _settings.Save();
+            }
+        }
+
+        public bool EnablePboDiagnosticLogs
+        {
+            get => _settings.EnablePboDiagnosticLogs;
+            set
+            {
+                if (_settings.EnablePboDiagnosticLogs == value) return;
+                _settings.EnablePboDiagnosticLogs = value;
+                _settings.Save();
+            }
+        }
+
+        public UserSettings()
+        {
+            try
+            {
+                if (File.Exists("Settings.json"))
+                {
+                    var fileText = File.ReadAllText("Settings.json");
+                    if (JsonConvert.DeserializeObject(fileText) is JObject json) _settings = JsonConvert.DeserializeObject<SettingsCache>(json.ToString());
+                    return;
+                }
+            }
+            catch
+            {
+                //ignore
+            }
+            _settings = new SettingsCache();
+            _settings.Save();
+        }
+
+        private class SettingsCache
+        {
+            public bool AutoReconnect = true;
+            public bool AutoEvolve = true;
+            public bool EnableDebugTabs = false;
+            public bool EnablePboDiagnosticLogs = false;
+            public string LastScript;
+
+            public void Save()
+            {
+                var json = JsonConvert.SerializeObject(this, new JsonSerializerSettings
+                {
+                    ContractResolver = new CamelCasePropertyNamesContractResolver(),
+                    Formatting = Formatting.Indented
+                });
+                File.WriteAllText("Settings.json", json);
+            }
+        }
+    }
+}
